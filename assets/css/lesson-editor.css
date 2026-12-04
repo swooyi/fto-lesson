@@ -1,0 +1,148 @@
+@import url('lesson-notation.css');
+#edit-status { margin: 0; padding: 5px 20px; background: #edf4f8; font-size: 14px; }
+#layout-guide { padding: 5px 20px 0; background: #edf4f8; font-size: 14px; }
+#figure-scale { margin-inline-start: 1em; font-variant-numeric: tabular-nums; }
+.editing-slide.snap-grid .slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, #608da94d 1px, transparent 1px),
+    linear-gradient(to bottom, #608da94d 1px, transparent 1px);
+  background-size: 2.5cqw 2.5cqw;
+}
+#edit-slide[aria-pressed="true"] { background: #e1edf5; border-color: #608da9; }
+.slide [data-figure] {
+  position: relative;
+  transform: translate(calc(var(--figure-x, 0) * 100cqw), calc(var(--figure-y, 0) * 56.25cqw)) scale(var(--figure-scale, .8));
+}
+.slide img:not([data-figure] img) { scale: .8; }
+.slide-fade { position: absolute; inset: 0; background: #fff; z-index: 5; pointer-events: none; }
+.figure-edit-actions, .figure-resize, .sim-edit-control { display: none; }
+.editing-slide .slide [data-figure] {
+  outline: 1px dashed #608da9;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.editing-slide .slide .edit-selected {
+  outline: 3px solid #075dcc;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white, 0 0 0 7px rgb(7 93 204 / 24%);
+  z-index: 2;
+}
+.editing-slide .figure-edit-actions {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  transform: translateY(-100%);
+}
+.editing-slide .figure-edit-actions button { font: 12px system-ui, sans-serif; padding: 4px 6px; }
+.editing-slide .figure-resize, .editing-slide #sim-resize {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+.editing-slide #simulator header { cursor: move; touch-action: none; }
+.editing-slide .figure-resize:is(:hover, :active, :focus-visible)::after,
+.editing-slide #sim-resize:active::after {
+  content: attr(data-scale);
+  position: absolute;
+  right: calc(100% + 4px);
+  bottom: 0;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #203049;
+  color: white;
+  font: 600 14px/1.4 system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.editing-slide .sim-edit-control { display: inline-block; }
+.sim-header-actions { display: flex; gap: 6px; flex: none; }
+#simulator { width: min(800px, 76.8vw); height: 75.2dvh; }
+#simulator.positioned-simulator { position: fixed; inset: auto; margin: 0; max-width: 100vw; max-height: 100dvh; }
+#figure-editor { width: min(1280px, 98vw); max-width: 98vw; height: 96dvh; max-height: 96dvh; }
+#figure-editor iframe { background: #fff; }
+.lesson-engine-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 16px;
+  background: #edf4f8;
+  border-bottom: 1px solid #b9d1e1;
+}
+.lesson-engine-bar p { margin: 0; font-size: 13px; }
+.lesson-engine-bar input { width: min(32ch, 58vw); }
+.lesson-engine-bar button { padding: 5px 9px; }
+.lesson-marking[open] { flex-basis: 100%; }
+.lesson-marking .field { display: inline-flex; align-items: center; gap: 8px; margin: 6px 10px 0 0; }
+.lesson-fto-editor .header-navigation,
+.lesson-fto-editor .share-settings,
+.lesson-fto-editor #save-settings { display: none; }
+.lesson-fto-editor .lesson-engine-bar [hidden] { display: none; }
+
+@font-face {
+  font-family: Pretendard;
+  src: url('../fonts/Pretendard/PretendardVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.content-panel { margin: 0; color: #203049; background: #f6f8fa; font: 15px/1.5 Pretendard, sans-serif; }
+.content-panel .control-tabs {
+  position: sticky; top: 0; z-index: 1; display: flex; gap: 4px;
+  padding: 8px 16px; border-bottom: 1px solid #cedae2; background: #f6f8fa;
+}
+.control-tabs button { flex: 1; }
+.content-panel .control-tabs [aria-selected="true"] { background: #244b77; border-color: #244b77; color: white; }
+.content-panel .capture-controls { max-width: none; margin: 0; font: inherit; }
+.content-panel .capture-controls :is(section,details) {
+  margin: 0; padding: 12px; border: 1px solid #cedae2; border-radius: 8px; background: white;
+}
+.content-panel .capture-controls h2:not(:first-child) { margin-top: 10px; }
+.content-panel main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; gap: 16px; padding: 16px; }
+.panel-column { display: grid; min-width: 0; gap: 12px; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .content-panel main { grid-template-columns: minmax(0, 1fr); }
+}
+.content-panel h1, .content-panel p { margin: 0; }
+.content-panel h1 { font-size: 22px; }
+.content-panel fieldset { display: grid; gap: 8px; min-width: 0; padding: 12px; border: 1px solid #cedae2; border-radius: 8px; background: white; }
+.content-panel [hidden] { display: none; }
+.content-panel label { display: grid; gap: 4px; }
+.content-panel :is(button,input,select,textarea) { box-sizing: border-box; max-width: 100%; padding: 6px; font: inherit; }
+.content-panel textarea { resize: vertical; }
+.content-panel header, .content-panel footer, .content-panel .insert-tools {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+}
+.content-panel header { justify-content: space-between; }
+.content-panel #page { margin-top: 4px; color: #53667a; }
+.content-panel button {
+  border: 1px solid #aebfcd; border-radius: 6px; background: white;
+  padding: 7px 10px; color: inherit; cursor: pointer;
+}
+.content-panel button:disabled { opacity: .45; cursor: default; }
+.content-panel button[aria-expanded="true"] { background: #e7f1ff; border-color: #32639a; }
+.content-panel button.primary { background: #244b77; border-color: #244b77; color: white; }
+.content-panel #help-content { background: #eaf2fa; border-radius: 6px; padding: 10px 12px; }
+.content-panel #help-content ul { margin: 0; padding-left: 20px; line-height: 1.5; }
+.content-panel form { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid #dce4ec; }
+.content-panel #objects { width: 100%; }
+.content-panel #remove { justify-self: end; color: #843d37; }
+.content-panel footer {
+  position: sticky; bottom: 0; padding: 8px 0; border-top: 1px solid #cedae2; background: #f6f8fa;
+}
+.content-panel #finish { margin-left: auto; }
+.content-panel #feedback:empty { display: none; }

@@ -1,0 +1,12 @@
+@font-face {
+  font-family: Maple;
+  src: url('../fonts/NEXON_Maplestory/TTF/Maplestory Light.ttf') format('truetype');
+  font-weight: 400;
+}
+body.case-player .player-notation .notation-editor #notation,
+body.case-player .player-notation #notation-highlights,
+body.lesson-fto-simulator .notation-editor #notation,
+body.lesson-fto-simulator #notation-highlights {
+  font-family: Maple, sans-serif;
+}
+.notation-editor .notation-current { background: #ffdf85; box-shadow: 0 0 0 2px #925700; }

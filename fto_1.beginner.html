@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FTO Beginner · 벤시스코 해법</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/css/lesson.css"><link rel="stylesheet" href="assets/css/capture.css"><link rel="stylesheet" href="assets/css/lbt.css"><link rel="stylesheet" href="assets/css/lesson-editor.css"></head>
+<body class="deck-page"><nav class="toolbar" aria-label="슬라이드 조작"><a href="index.html">홈</a><button id="prev" aria-label="이전 슬라이드">←</button><select id="slide-select" aria-label="페이지 선택"></select><button id="next" aria-label="다음 슬라이드">→</button><output id="page-count" aria-live="polite"></output><span class="toolbar-spacer"></span><button id="edit-slide" type="button" aria-pressed="false">슬라이드 편집</button><button id="capture" title="H로 촬영 모드 전환">촬영 모드</button><button id="fullscreen">전체 화면</button><button id="help" aria-expanded="false">단축키</button></nav>
+<p id="shortcuts" hidden>← → 페이지 이동 · Home / End 처음 / 끝 · H 촬영 모드 전환 · F 전체 화면 · Esc 촬영 모드 종료</p>
+<div id="layout-guide" hidden><label><input id="snap-grid" type="checkbox" checked> 격자 맞춤 (48px)</label> <output id="figure-scale" aria-label="선택한 도해 배율"></output></div>
+<p id="edit-status" role="status" hidden>도해를 드래그해 옮기고 모서리로 크기를 조절합니다.</p><p id="capture-notice" role="status" hidden></p>
+<main id="stage" aria-label="강의 슬라이드, 촬영 프레임 1920 × 1080"></main><noscript>슬라이드와 시뮬레이터를 보려면 JavaScript를 활성화합니다.</noscript>
+<template id="capture-controls">
+  <nav class="control-tabs" role="tablist" aria-label="슬라이드 조작 모드">
+    <button id="edit-tab" role="tab" aria-controls="edit-panel">슬라이드 편집</button>
+    <button id="capture-tab" role="tab" aria-controls="capture-panel">촬영 모드</button>
+  </nav>
+  <main id="edit-panel" role="tabpanel" aria-labelledby="edit-tab" hidden></main>
+  <main id="capture-panel" class="capture-controls" role="tabpanel" aria-labelledby="capture-tab" hidden>
+    <div class="panel-column"><h1>촬영 조작</h1>
+    <section aria-label="페이지 이동">
+      <h2>현재 페이지</h2>
+      <p id="control-current" aria-live="polite"></p>
+      <h2>다음 페이지</h2>
+      <p id="control-next-page"></p>
+      <div class="capture-actions">
+        <button id="control-prev">← 이전</button>
+        <button id="control-next">다음 →</button>
+      </div>
+    </section>
+    <section aria-labelledby="animation-heading">
+      <h2 id="animation-heading">시뮬레이터 재생</h2>
+      <p id="control-empty">이 슬라이드에는 재생할 시뮬레이터가 없습니다.</p>
+      <ol id="control-animations" hidden></ol>
+    </section>
+    <section aria-labelledby="keys-heading">
+      <h2 id="keys-heading">단축키</h2>
+      <dl>
+        <dt>← / →</dt><dd>페이지 이동</dd>
+        <dt>Home / End</dt><dd>첫 / 마지막 페이지</dd>
+        <dt>F</dt><dd>촬영 화면에서 전체 화면 전환</dd>
+        <dt>H / Esc</dt><dd>촬영 모드 종료</dd>
+      </dl>
+    </section>
+    <button id="control-exit">촬영 모드 종료</button></div>
+    <aside class="panel-column">
+      <section id="control-note-section" aria-labelledby="note-heading" hidden>
+        <h2 id="note-heading">슬라이드 설명 메모</h2>
+        <p id="control-note" aria-live="polite"></p>
+      </section>
+      <section class="capture-toc" aria-labelledby="toc-heading">
+        <h2 id="toc-heading">이 단계의 목차</h2>
+        <ul id="control-toc"></ul>
+      </section>
+    </aside>
+  </main>
+</template>
+<dialog id="simulator" aria-labelledby="sim-title"><header><h2 id="sim-title">FTO 시뮬레이터</h2><div class="sim-header-actions"><button id="sim-layout-reset" class="sim-edit-control" type="button">배치 초기화</button><button id="close-sim" aria-label="시뮬레이터 닫기">닫기 ×</button></div></header><iframe id="player" title="FTO 알고리즘 시뮬레이터" src="vendor/fto/case-player-fto.html"></iframe><button id="sim-resize" class="sim-edit-control" type="button" aria-label="시뮬레이터 팝업 크기 조절">↘</button></dialog>
+<dialog id="figure-editor" aria-labelledby="figure-editor-title">
+  <header><h2 id="figure-editor-title">FTO 편집</h2><button id="close-figure-editor" type="button">닫기 ×</button></header>
+  <iframe title="FTO 이미지와 시뮬레이터 편집기"></iframe>
+</dialog>
+<script src="assets/js/lessons.js"></script><script src="assets/js/roadmap-figures.js"></script><script src="assets/js/beginner.js"></script><script src="assets/js/lbt.js"></script><script src="assets/js/slide-content-panel.js"></script><script src="assets/js/lesson-editor.js"></script><script src="assets/js/lesson.js"></script></body></html>
