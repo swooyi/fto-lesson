@@ -15,18 +15,21 @@ const replace = (text, original, replacement) => {
 const files = [
   'custom-palette.html', 'src/custom-palette.js', 'src/fto-engine.js', 'src/styles.css', 'src/generator-ui.css',
   'src/simulator-fto.css', 'src/simulator-controls.css', 'src/case-player-fto.css',
+  'src/cube-3x3.css', 'src/case-player-3x3.css', 'src/cube-engine.js',
   'src/assets/fto-colors.json', 'src/assets/fto-template.json', 'src/assets/fto-eif-template.json'
 ];
 const bridge = await readFile(new URL('./fto-editor-bridge.js', import.meta.url), 'utf8');
 const orderBridge = await readFile(new URL('./fto-order-bridge.js', import.meta.url), 'utf8');
+const ollBridge = await readFile(new URL('./fto-oll-bridge.js', import.meta.url), 'utf8');
 let bundle = await read('src/app.bundle.js');
 const init = "init().then(() => { if (document.body.classList.contains('case-player')) initFtoCasePlayer(); }).catch";
-bundle = replace(bundle, init, bridge + "\n" + orderBridge + "\n" +
+bundle = replace(bundle, init, bridge + "\n" + orderBridge + "\n" + ollBridge + "\n" +
   "init().then(() => { if (document.body.classList.contains('case-player')) initFtoCasePlayer(); else if (document.body.classList.contains('lesson-fto-editor')) initLessonFtoEditor(); }).catch");
 bundle = replace(bundle, 'const parsed = parseFtoImageNotation(els.notation.value);',
   "const parsed = parseFtoImageNotation(document.body.classList.contains('lesson-fto-simulator') ? document.getElementById('lesson-setup').value : els.notation.value);");
 bundle = replace(bundle, 'function simulatorRefresh() {',
   'function simulatorRefresh() {\n  if (typeof lessonFtoRefresh === "function" && lessonFtoRefresh()) return;');
+bundle = replace(bundle, '\n}\nfunction simDuration(', '\n  lessonOllFrame();\n}\nfunction simDuration(');
 const camera = '      initialView = {yaw:simYaw, pitch:simPitch, zoom:1, basis:simViewBasis.map(row => [...row])};';
 bundle = replace(bundle, camera, `      if (data.camera) {
         simYaw = data.camera.yaw; simPitch = data.camera.pitch; simZoom = data.camera.zoom;
@@ -48,3 +51,10 @@ for (const file of files) await copyFile(path.join(source, file), path.join(targ
 await write('case-player-fto.html', player);
 await write('image-gen-fto.html', editor);
 await write('src/app.bundle.js', bundle);
+const cubeBridge = await readFile(new URL('./cube-oll-bridge.js', import.meta.url), 'utf8');
+const cubeBundle = replace(await read('src/cube-3x3.bundle.js'),
+  "if (document.body.classList.contains('case-player')) initCubeCasePlayer();",
+  cubeBridge + "\nif (document.body.classList.contains('case-player')) { initCubeCasePlayer(); initLessonOllPlayer(); }");
+await write('src/cube-3x3.bundle.js', cubeBundle);
+await write('case-player-3x3.html', (await read('case-player-3x3.html'))
+  .replace('</head>', '<link rel="stylesheet" href="../../assets/css/lesson-oll-player.css"></head>'));

@@ -58,6 +58,14 @@
       puzzleHeight: Math.max(1, player.clientHeight - (parseFloat(style.getPropertyValue('--player-extra-height')) || 94)),
       fontSize: caption ? parseFloat(getComputedStyle(caption).fontSize) : 20,
       capture: document.body.classList.contains('capture')}, origin);
+    if (player.dataset.case === 'beginner-triangleSwap') {
+      const oll = stage.querySelector('.oll-player');
+      if (oll) {
+        oll.style.height = player.clientHeight + 'px';
+        oll.contentWindow.postMessage({type:'lesson-oll-layout', capture:document.body.classList.contains('capture'),
+          fontSize:caption ? parseFloat(getComputedStyle(caption).fontSize) : 20}, origin);
+      }
+    }
   }
   const syncSlidePlayers = () => stage.querySelectorAll('.slide-player').forEach(syncSlidePlayer);
   const editor = createLessonEditor(stage, dialog, changedKey => {
@@ -150,6 +158,7 @@
   function loadCase(player) {
     const data = editor.caseData(player.dataset.case);
     player.contentWindow.postMessage({type:'alg-note-player-load', ...data,
+      syncOll:player.dataset.case === 'beginner-triangleSwap' && data.algorithm === FTO_DEMOS['beginner-triangleSwap'].algorithm && Boolean(stage.querySelector('.oll-player')),
       shortcutMode:player.closest('.order-sequence') ? 'sequence' : player.classList.contains('observe-player') ? 'observe' : 'playback'}, origin);
     syncSlidePlayer(player);
   }
@@ -160,6 +169,7 @@
     if (!row || !state) return;
     row.querySelector('output').textContent = state.progress;
     row.querySelector('select').value = state.speed;
+    row.querySelector('.player-speed span').textContent = '배속 ' + state.speed + ' ms ▾';
     for (const button of row.querySelectorAll('[data-action]')) {
       button.disabled = state.disabled[button.dataset.action];
       if (button.dataset.action === 'play') {
@@ -220,13 +230,14 @@
       }
       const speedLabel = panel.createElement('label');
       speedLabel.className = 'player-speed';
-      speedLabel.textContent = '배속 ▾';
+      const speedValue = panel.createElement('span');
       const speed = panel.createElement('select');
       speed.setAttribute('aria-label', demo.title + ' 재생 속도');
       for (const ms of [200, 400, 600, 800]) speed.add(new Option(ms + ' ms', ms));
-      speed.value = '400';
+      speed.value = String(playbackStates.get(player)?.speed || sharedSettings.speed || 400);
+      speedValue.textContent = '배속 ' + speed.value + ' ms ▾';
       speed.onchange = () => player.contentWindow.postMessage({type:'fto-slide-command', action:'speed', speed:Number(speed.value)}, origin);
-      speedLabel.append(speed);
+      speedLabel.append(speedValue, speed);
       const progress = panel.createElement('output');
       progress.setAttribute('aria-live', 'polite');
       item.append(title, algorithm, buttons, speedLabel, progress);
@@ -407,7 +418,7 @@
     const data = event.data;
     if (event.origin !== (location.protocol === 'file:' ? 'null' : location.origin) ||
         !['fto-settings-request', 'fto-setting-change'].includes(data?.type)) return;
-    const players = [frame, ...document.querySelectorAll('iframe.lbt-player')];
+    const players = [frame, ...document.querySelectorAll('iframe.lbt-player, iframe.oll-player')];
     if (!players.some(player => player.contentWindow === event.source)) return;
     if (data.type === 'fto-settings-request') {
       event.source.postMessage({type: 'fto-settings-apply', settings: sharedSettings}, origin);

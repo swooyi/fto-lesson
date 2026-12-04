@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title">
+  <title id="title">코너 방향이 모두 맞은 OLL의 윗면과 옆면 스티커</title>
+  <g stroke="#292d2e" stroke-width="2" stroke-linejoin="round" fill="#424242">
+    <rect x="30" y="10" width="40" height="20" rx="2"/>
+    <rect x="70" y="10" width="40" height="20" rx="2"/>
+    <rect x="110" y="10" width="40" height="20" rx="2"/>
+    <rect x="10" y="30" width="20" height="40" rx="2"/>
+    <rect x="10" y="70" width="20" height="40" rx="2"/>
+    <rect x="10" y="110" width="20" height="40" rx="2"/>
+    <rect x="150" y="30" width="20" height="40" rx="2"/>
+    <rect x="150" y="70" width="20" height="40" rx="2" fill="#fff100"/>
+    <rect x="150" y="110" width="20" height="40" rx="2"/>
+    <rect x="30" y="150" width="40" height="20" rx="2"/>
+    <rect x="70" y="150" width="40" height="20" rx="2" fill="#fff100"/>
+    <rect x="110" y="150" width="40" height="20" rx="2"/>
+    <rect x="30" y="30" width="40" height="40" rx="3" fill="#fff100"/>
+    <rect x="70" y="30" width="40" height="40" rx="3" fill="#fff100"/>
+    <rect x="110" y="30" width="40" height="40" rx="3" fill="#fff100"/>
+    <rect x="30" y="70" width="40" height="40" rx="3" fill="#fff100"/>
+    <rect x="70" y="70" width="40" height="40" rx="3" fill="#fff100"/>
+    <rect x="110" y="70" width="40" height="40" rx="3"/>
+    <rect x="30" y="110" width="40" height="40" rx="3" fill="#fff100"/>
+    <rect x="70" y="110" width="40" height="40" rx="3"/>
+    <rect x="110" y="110" width="40" height="40" rx="3" fill="#fff100"/>
+  </g>
+</svg>

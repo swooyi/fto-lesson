@@ -61,9 +61,9 @@ const BEGINNER_FIGURES = (() => {
     sledge: {palette: lastLayer, setup: "S'", algorithm: "R' L R L'", marks: {B2:'○', R1:'╱'}},
     hedge: {palette: lastLayer, setup: "H'", algorithm: "R B' R' B", marks: {L0:'○', R1:'╱'}},
     hedgeSledgeTurn: {palette: lastLayer, setup: "S' H' {Uo}", algorithm: "{Uo'} H S", marks: {L0:'○', R0:'○', B3:'╱'}},
-    triangleSwap: {palette: lastLayer, back: true, setup: "S' U' S U' S' U S' U S'", algorithm: "S U' S U' S / U S' U S"},
-    triangleCycle: {palette: lastLayer, back: true, setup: "S' U' H' U S U' H U", algorithm: "U' H' U S' / U' H U S"},
-    triangleReverse: {palette: lastLayer, back: true, setup: "U' H' U S' U' H U S", algorithm: "S' U' H' U / S U' H U"},
+    triangleSwap: {palette: lastLayer, back: true, setup: "{R,F} R U R' U' Rs U R U' R' Rs'", algorithm: "{R,F} (Rw U R' U') Rs' (U R U' R')"},
+    triangleCycle: {palette: lastLayer, back: true, setup: "{R,F} L R L' R' Ls R L R' L' Ls' R U R' U' Rs U R U' R' Rs'", algorithm: "{R,F} (Rw U R' U') Rs' (U R U' R') / {R,F} (Rw U R' U') Rs' (U R U' R')"},
+    triangleReverse: {palette: lastLayer, back: true, setup: "{R,F} R B R' B' Rs B R B' R' Rs' R U R' U' Rs U R U' R' Rs'", algorithm: "{R,F} (Rw U R' U') Rs' (U R U' R') / {B,BR} (Rw U R' U') Rs' (U R U' R')"},
     triggerS: {palette: lastLayer, setup: "S'", algorithm: "R' L R L'"},
     triggerInverse: {palette: lastLayer, setup: 'S', algorithm: "L R' L' R"},
     orangeLT: {stickers: big, palette: lastCenterView, view: 'eif'},
@@ -123,7 +123,7 @@ const BEGINNER_FIGURES = (() => {
       stageId: id,
       title: title.split('.')[0] + '. ' + step, heading: title, className: 'lbt-slide beginner-slide', note,
       html: '<section class="lbt-body"><h2>' + step + '</h2><div class="lbt-figures">' +
-        figures.map(args => figure(...args)).join('') + '</div>' + extra + '</section>'
+        figures.map(args => typeof args === 'string' ? args : figure(...args)).join('') + '</div>' + extra + '</section>'
     };
   }
   const roadmap = '<div class="stage-roadmap">' + renderFtoParts(stage => {
@@ -188,7 +188,10 @@ const BEGINNER_FIGURES = (() => {
       [['pairOne', 'Case 1. 한 개'], ['pairTwo', 'Case 2. 두 개'], ['pairThree', 'Case 3. 세 개']]),
     page(7, '', 'Step 7-1. 코너 먼저 맞추기', 'Case 1과 2는 노랑을 U, 초록을 L, 주황을 R, 보라를 F로 잡습니다. 표시된 코너의 옆면색을 비교해 슬렛지 또는 헷지를 적용합니다. Case 3은 주황이 왼쪽, 회색이 오른쪽인 상태에서 시작합니다. U면은 위에 둔 채 퍼즐 전체를 돌려 초록이 왼쪽, 주황이 오른쪽이 되게 한 뒤 H 다음 S를 실행합니다.',
       [['sledge', 'Case 1. 슬렛지 (S)'], ['hedge', 'Case 2. 헷지 (H)'], ['hedgeSledgeTurn', 'Case 3. 헷지 + 슬렛지 (H S)', '', 'corner-case-3']]),
-    {...page(7, 'triangles', 'Step 7-2. 트라이앵글 퍼뮤테이션', '코너를 먼저 맞춘 상태에서 F, BR, BL의 트라이앵글을 확인합니다. 두 개가 바뀐 예시는 F와 BR을 교환합니다. 세 개가 바뀌면 F의 조각이 갈 면을 확인해 순환 방향을 고릅니다.',
-      [['triangleSwap', 'F와 BR 교환'], ['triangleCycle', 'F → BR → BL'], ['triangleReverse', 'F → BL → BR']]), id: 'triangle-permutation'}
+    {...page(7, 'triangles', 'Step 7-2. 트라이앵글 퍼뮤테이션', '코너를 먼저 맞춘 상태에서 F와 BR의 트라이앵글 두 개를 교환합니다. {R,F}로 잡은 뒤 공식을 실행합니다. 3×3×3에서 코너 방향을 모두 맞춘 채 엣지 방향을 바꾸는 OLL의 (r U R′ U′) M (U R U′ R′)과 같은 알고리즘입니다. FTO에서는 Rs R을 Rw로 합쳐 (Rw U R′ U′) Rs′ (U R U′ R′)로 실행합니다.',
+      [['triangleSwap', 'Case 1. 트라이앵글 2개 교환'],
+        '<figure class="oll-reference"><h3>3×3×3 OLL</h3><img class="lbt-still" src="assets/images/beginner/oll-edge-orientation.svg" alt="코너 방향은 모두 맞고 오른쪽과 앞쪽 엣지가 뒤집힌 OLL"><iframe class="oll-player" src="vendor/fto/case-player-3x3.html" title="FTO와 함께 재생하는 3×3×3 OLL"></iframe><p class="lbt-alg"><code>(r U R′ U′) M (U R U′ R′)</code></p></figure>']), id: 'triangle-permutation'},
+    page(7, 'triangle-cycles', 'Step 7-2. 트라이앵글 퍼뮤테이션', 'Case 1의 2개 교환 공식을 두 번 사용합니다. 시계방향은 F → BR → BL, 반시계방향은 F → BL → BR입니다. 첫 교환 뒤 슬래시에서 끊고 다음 시점변환에 맞춰 다시 잡은 뒤 같은 교환 공식을 한 번 더 실행합니다. 두 방향은 교환할 트라이앵글의 위치가 다르므로 도해의 시작 상태와 퍼즐을 맞춰 주세요.',
+      [['triangleCycle', 'Case 2. 트라이앵글 3개 사이클 (시계방향)'], ['triangleReverse', 'Case 2. 트라이앵글 3개 사이클 (반시계방향)']])
   );
 })();

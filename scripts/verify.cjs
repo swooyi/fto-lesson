@@ -10,6 +10,9 @@ for(const slide of context.slides){
 }
 const engine=fs.readFileSync(path.join(root,'vendor/fto/src/fto-engine.js'),'utf8').replace(/export /g,'');
 vm.runInContext(engine+';globalThis.engine={identityState,applyTokens,parseNotation,FACE_NORMALS};',context);
+const bundle=fs.readFileSync(path.join(root,'vendor/fto/src/app.bundle.js'),'utf8');
+vm.runInContext(bundle.slice(bundle.indexOf('const eifDot'),bundle.indexOf('function ftoFrameRotation'))+
+  ';globalThis.engine.parseNotation=parseFtoImageNotation;',context);
 const e=context.engine,identity=e.identityState();
 for(const face of Object.keys(e.FACE_NORMALS)){
   assert.deepEqual(e.applyTokens(identity,e.parseNotation(`${face} ${face} ${face}`)),identity);
@@ -20,7 +23,7 @@ const intermediate = {
 };
 const pairCases = ['beginner-pairOne', 'beginner-pairTwo', 'beginner-pairThree'];
 for(const [name,demo] of Object.entries(context.demos)){
-  const tokens = e.parseNotation(demo.scramble+' '+demo.algorithm);
+  const tokens = [...e.parseNotation(demo.scramble), ...e.parseNotation(demo.algorithm)];
   if (name.startsWith('lbt-')) continue; // LBT uses directly painted intermediate positions.
   if (pairCases.includes(name)) {
     const colors = demo.imageState.settings.image.baseColors;
@@ -33,11 +36,15 @@ for(const [name,demo] of Object.entries(context.demos)){
   assert.deepEqual(e.applyTokens(identity,tokens),target,name+' did not reach the target');
 }
 for (const [key, changed] of Object.entries({
-  triangleSwap: ['F1','BR1'], triangleCycle: ['F1','BR1','BL2'], triangleReverse: ['F1','BR1','BL2']
+  triangleSwap: ['F1','BR1'], triangleCycle: ['F1','BR1','BL3'], triangleReverse: ['F1','BR1','BL2']
 })) {
   const demo = context.demos['beginner-'+key];
   const goal = demo.imageState.settings.image.baseColors;
   const start = e.applyTokens(goal,e.parseNotation(demo.scramble));
   assert.deepEqual(Object.keys(goal).filter(id=>goal[id]!==start[id]).sort(),changed.sort(),key);
+  if (key !== 'triangleSwap') {
+    assert.equal(demo.algorithm.split("(Rw U R' U') Rs' (U R U' R')").length - 1, 2, key+' must use two swaps');
+    assert.equal(start.F1,goal[key === 'triangleCycle' ? 'BR1' : 'BL2'],key+' direction');
+  }
 }
 console.log(`${context.slides.length} slides, ${Object.keys(context.demos).length} demos: PASS. Engine inverse/order checks: PASS.`);

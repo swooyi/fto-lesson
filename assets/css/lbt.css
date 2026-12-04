@@ -57,6 +57,11 @@ body.case-player.sim-shortcuts-active > .sim-shortcut-indicator { border-color: 
 .beginner-slide .lbt-figures { margin-top: 2cqw; }
 .beginner-slide .lbt-figures figure { text-align: center; min-width: 0; align-content: start; }
 .beginner-slide .lbt-still { height: 24cqw; }
+.beginner-slide .oll-reference { transform: scale(.8); }
+.slide .oll-reference .lbt-still { scale: 1; }
+.oll-player { width: 100%; height: calc(24cqw + 94px); border: 0; display: none; }
+.oll-loaded .oll-player { display: block; }
+.oll-loaded > .lbt-still, .oll-loaded > .lbt-alg { display: none; }
 .beginner-pieces .lbt-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5cqw 3cqw; }
 .beginner-pieces .lbt-figures figure { margin: 0; }
 .beginner-pieces .lbt-still { height: 18cqw; }
@@ -94,6 +99,7 @@ body.case-player.sim-shortcuts-active > .sim-shortcut-indicator { border-color: 
 .beginner-slide .stage-diagrams img { width: 100%; height: 9.5cqw; object-fit: contain; }
 @media (max-width: 650px) {
   .deck-page:not(.capture) .beginner-slide .lbt-still { height: min(56vw, 240px); }
+  .deck-page:not(.capture) .oll-player { height: calc(min(56vw, 240px) + 94px); }
   .deck-page:not(.capture) .beginner-pieces .lbt-figures { grid-template-columns: 1fr; gap: 12px; }
   .deck-page:not(.capture) .beginner-pieces figure:nth-child(1) { grid-row: 1; }
   .deck-page:not(.capture) .beginner-pieces figure:nth-child(4) { grid-row: 2; }

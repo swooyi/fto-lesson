@@ -18,3 +18,5 @@ Beginner는 0~7단계로 구성합니다. 홈에서 단계를 선택하면 해�
 표준 엔진을 갱신하려면 `node scripts/sync-fto-engine.mjs`를 실행합니다. 기본 원본 경로는 `C:\dev\alg-note\image-simulator-engine`입니다.
 
 갱신 후 `node scripts/verify.cjs`로 강의 데이터와 회전 연산을 검사합니다. Playwright와 Chrome이 있는 환경에서는 `node scripts/verify-fto-integration.cjs`로 파일 직접 열기와 HTTP, 데스크톱과 모바일의 재생, 설정, 편집 및 적용을 검사합니다.
+
+7-2 Case 1의 3×3 OLL은 FTO와 함께 재생됩니다. 양쪽의 재생 버튼과 단축키, 촬영 조작 창에서 처음/끝, 이전/다음 수와 재생/일시정지를 제어할 수 있습니다. FTO의 `{R,F}` 시점변환 동안 3×3은 대기하고, 이후 `Rw ↔ r`, `Rs′ ↔ M`과 나머지 회전을 같은 진행률로 표시합니다. 3×3 런타임도 표준 원본에서 가져오며 강의 전용 연결은 `scripts/*-oll-bridge.js`에서 관리합니다. `node scripts/verify-oll-sync.cjs`로 동시 재생을 검증합니다.

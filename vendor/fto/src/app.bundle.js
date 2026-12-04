@@ -2600,6 +2600,7 @@ function simDraw({showSelection = true} = {}) {
   simEl('sim-next').disabled ||= simIndex === simLength();
   simEl('sim-play').disabled = !simReady() || !simLength();
   for (const button of simEl('sim-moves').querySelectorAll('button')) button.disabled = !!simAnimation || simPlaying || !simReady();
+  lessonOllFrame();
 }
 function simDuration(id, fallback, min, max) {
   const value = Number(simEl(id).value);
@@ -3523,6 +3524,26 @@ window.addEventListener('message', async event => {
   state.outlines = {...target.outlines};
   simDraw();
   parent.postMessage({type:'lesson-order-complete',requestId},location.protocol === 'file:' ? '*' : location.origin);
+});
+
+// Publish the FTO animation clock; the OLL player never runs a separate timer.
+let lessonOllEnabled = false;
+function lessonOllFrame() {
+  if (!lessonOllEnabled || !simPlan) return;
+  const animation = simAnimation;
+  parent.postMessage({type:'lesson-oll-frame', state:{
+    index:simIndex, total:simLength(), playing:simPlaying,
+    animation:animation && !animation.frameTurn ? {
+      index:animation.notationIndex,
+      backward:animation.notationIndex < simIndex,
+      fraction:Math.min(1, Math.abs(animation.angle) / (Math.PI * 2 / 3))
+    } : null,
+    disabled:Object.fromEntries(['start','prev','play','next','end'].map(action => [action, simEl('sim-'+action).disabled]))
+  }}, location.protocol === 'file:' ? '*' : location.origin);
+}
+window.addEventListener('message', event => {
+  if (event.source !== parent || event.origin !== (location.protocol === 'file:' ? 'null' : location.origin)) return;
+  if (event.data?.type === 'alg-note-player-load') lessonOllEnabled = event.data.syncOll === true;
 });
 
 init().then(() => { if (document.body.classList.contains('case-player')) initFtoCasePlayer(); else if (document.body.classList.contains('lesson-fto-editor')) initLessonFtoEditor(); }).catch(error => {
